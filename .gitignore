@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-web/
+release/
+.guide-build/
+_design/
+*.log
+.DS_Store
