@@ -63,6 +63,6 @@ Fixes to lessons are very welcome, especially when a product changes its screens
 
 ## Licence and credits
 
-MIT, see [LICENSE](LICENSE). Third-party licences and the projects we took ideas from are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Claude, ChatGPT, Gemini, Midjourney and other names belong to their owners; this project is not made by or linked to them.
+MIT, see [LICENSE](LICENSE). Third-party licences and the projects we took ideas from are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Claude, ChatGPT, Gemini, Midjourney and other names belong to their owners; this project is not made by or linked to them. The Vynoriq name, the V logo and the Promita icon are not covered by the MIT licence: if you publish a changed version, please give it your own name and icon.
 
 Made by [Vynoriq](https://vynoriq.com).
