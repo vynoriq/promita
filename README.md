@@ -6,7 +6,29 @@ Write better prompts, spend fewer tokens, and learn Claude, ChatGPT, Gemini and 
 
 <p align="center"><img src="docs/screenshots/02-studio.png" alt="Promita Studio: a prompt in five blocks with a live score, token count and cost" width="900"></p>
 
-## What it does
+## What is Promita?
+
+Promita is a free Windows app that helps anyone get better answers from AI tools like Claude, ChatGPT and Gemini. You do not need to know anything about AI to start.
+
+It does three jobs:
+
+1. **Helps you write a good prompt.** A prompt is the message you send to an AI. Most people write one short line and get a weak answer. Promita splits a prompt into 5 simple parts: who the AI should be, what to do, background facts, an example, and how the answer should look. It then joins them into one strong prompt that you copy into any AI.
+2. **Saves tokens and money.** AI tools count your text in "tokens", and paid plans and APIs charge for them. Promita shows how many tokens your prompt uses and what it costs. It can also clean out extra words without changing the meaning.
+3. **Teaches you AI, step by step.** A built-in academy with 63 short lessons and quizzes covers setting up Claude, ChatGPT and Gemini, making AI images and videos, saving money, and honest ways to earn with AI. Every lesson is in English and Roman Urdu.
+
+## How it works
+
+1. **Install and open** the app. No sign-up, no account, no payment.
+2. **Pick a start:** open one of the 200 ready templates (for example "Polite email reply" or "Debug an error"), or press **New prompt**.
+3. **Fill the 5 boxes.** Words in `{{double braces}}`, like `{{customer_name}}`, become small fields you fill in each time.
+4. **Watch the score.** A score from 0 to 100 updates as you type and tells you what is missing, for example "no output format" or "vague word: short".
+5. **Choose the AI** you will use (Claude, ChatGPT, Gemini or plain). Promita writes the prompt in the style that AI follows best.
+6. **Copy and paste** the finished prompt into the AI's website or app. Or press **Open in Claude / ChatGPT / Gemini**.
+7. **Optional:** add your own API key in Settings. Then **Improve with AI** can rewrite your prompt for you, and **Test run** shows the real answer and the real token count inside Promita.
+
+Everything except the optional AI features works offline. Your prompts are saved on your own PC.
+
+## Screens
 
 | Screen | What you get |
 |---|---|
