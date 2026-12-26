@@ -69,3 +69,32 @@ describe('tokens and checker', () => {
 describe('language', () => {
   it('switches to Roman Urdu', () => { btn('Roman Urdu')!.click(); expect($('.tbsearch')!.textContent).toMatch(/talash/i); go('studio'); expect(btn('Naya prompt')).toBeTruthy(); });
 });
+
+describe('menu bar', () => {
+  it('has File, Edit, View, Prompt, Window, Help in order', () => {
+    btn('English')?.click(); go('home');
+    expect($$('.mb>button').map((b) => b.textContent)).toEqual(['File', 'Edit', 'View', 'Prompt', 'Window', 'Help']);
+  });
+  it('opens a grouped menu with shortcuts and runs an item', async () => {
+    $$('.mb>button')[0]!.click();
+    const items = $$('.dd>button');
+    expect(items[0]!.textContent).toContain('New prompt');
+    expect(items[0]!.querySelector('kbd')!.textContent).toBe('Ctrl+N');
+    expect($$('.dd .dsep').length).toBeGreaterThan(0);
+    const n = allDocs().length;
+    items[0]!.click();
+    expect($('.dd')).toBeNull();
+    await new Promise((res) => setTimeout(res, 60));
+    expect(allDocs().length).toBe(n + 1);
+  });
+  it('Preferences sits in Edit and opens settings; About sits in Help', () => {
+    $$('.mb>button')[1]!.click();
+    const pref = $$('.dd>button').find((b) => b.textContent!.includes('Preferences'))!;
+    expect(pref).toBeTruthy();
+    pref.click();
+    expect(location.hash).toMatch(/^#settings/);
+    $$('.mb>button')[5]!.click();
+    expect($$('.dd>button').some((b) => b.textContent!.includes('About'))).toBe(true);
+    document.body.click();
+  });
+});

@@ -13,8 +13,8 @@ export function libraryScreen(root: HTMLElement) {
   const search = h('input', { class: 'search-in', placeholder: t('search') + '…', oninput: () => { q = search.value.toLowerCase(); draw(); } }) as HTMLInputElement;
   root.append(h('div', { class: 'two' }, side, h('section', { class: 'centre' },
     h('div', { class: 'hd' }, h('h1', {}, t('library')), h('div', { class: 'sp' }), search,
-      h('button', { class: 'btn', onclick: doImport }, ic('upload', 15), t('import')),
-      h('button', { class: 'btn', onclick: async () => { if (await saveFile('Promita prompts', exportDocs(allDocs()), '.vprompt')) toast(t('saved')); } }, ic('download', 15), t('export'))), list)));
+      h('button', { class: 'btn', 'data-act': 'import', onclick: doImport }, ic('upload', 15), t('import')),
+      h('button', { class: 'btn', 'data-act': 'exportAll', onclick: async () => { if (await saveFile('Promita prompts', exportDocs(allDocs()), '.vprompt')) toast(t('saved')); } }, ic('download', 15), t('export'))), list)));
 
   function drawSide() {
     const folders = [...new Set(allDocs().map((d) => d.folder || 'My prompts'))];

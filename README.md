@@ -52,6 +52,7 @@ The whole guide is also in this repo as plain pages: [English](guide/english/REA
 | ![Lesson](docs/screenshots/07-lesson.png) | ![Tokens](docs/screenshots/05-tokens.png) |
 | ![Templates](docs/screenshots/03-templates.png) | ![Setup](docs/screenshots/08-setup.png) |
 | ![Roman Urdu](docs/screenshots/ur-02-studio.png) | ![Light theme](docs/screenshots/11-studio-light.png) |
+| ![Menu](docs/screenshots/13-menu.png) | ![Settings](docs/screenshots/10-settings.png) |
 
 ## Run it
 

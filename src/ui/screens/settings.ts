@@ -15,6 +15,7 @@ export function settingsScreen(root: HTMLElement) {
       h('div', { class: 'stack' },
         h('div', { class: 'card' }, h('h3', {}, ic('lang', 16), t('language')), seg([['en', 'English'], ['ur', 'Roman Urdu']], settings.lang, (v) => { settings.lang = v as 'en' | 'ur'; saveSettings(); mount(document.getElementById('root')!); }),
           h('h3', {}, ic('sun', 16), t('theme')), seg([['dark', t('dark')], ['light', t('light')], ['system', t('system')]], settings.theme, (v) => { settings.theme = v as 'dark'; saveSettings(); applyTheme(); root.replaceChildren(); settingsScreen(root); }),
+          h('h3', {}, tl({ en: 'Accent colour', ur: 'Accent rang' })), seg([['blue', tl({ en: 'Vynoriq blue', ur: 'Vynoriq neela' })], ['steel', tl({ en: 'Steel blue', ur: 'Steel neela' })], ['graphite', tl({ en: 'Graphite', ur: 'Graphite' })]], settings.accent || 'steel', (v) => { settings.accent = v as 'blue'; saveSettings(); applyTheme(); root.replaceChildren(); settingsScreen(root); }),
           h('h3', {}, tl({ en: 'Longest answer for test runs', ur: 'Test run ka sab se lamba jawab' })), (() => { const i = h('input', { type: 'number', min: 100, max: 16000, step: 100, value: settings.maxTokens }) as HTMLInputElement; i.addEventListener('change', () => { settings.maxTokens = Math.max(100, Math.min(16000, +i.value || 1500)); saveSettings(); }); return h('label', { class: 'inl' }, i, ' tokens'); })()),
         keysCard),
       h('div', { class: 'stack' }, priceCard, upd, about()))));
@@ -65,7 +66,7 @@ export function settingsScreen(root: HTMLElement) {
 }
 
 function about() {
-  return h('div', { class: 'card' }, h('h3', {}, ic('info', 16), t('about')),
+  return h('div', { class: 'card', id: 'about' }, h('h3', {}, ic('info', 16), t('about')),
     h('div', { class: 'row gap' }, h('img', { src: './icon.png', class: 'abic', alt: '' }), h('div', {}, h('b', {}, 'Vynoriq Promita 0.1.0'), h('p', { class: 'mut sm' }, t('free') + ' · MIT'))),
     h('p', { class: 'sm' }, tl({ en: 'Built on open work by others. Thank you to:', ur: 'Dusron ke open kaam par bana hai. Shukriya:' })),
     h('ul', { class: 'sm credits' },

@@ -4,7 +4,7 @@ import { settings } from './store';
 
 const S = {
   home: ['Home', 'Home'], studio: ['Studio', 'Studio'], templates: ['Templates', 'Templates'], checker: ['Checker', 'Checker'], tokens: ['Tokens', 'Tokens'],
-  academy: ['Academy', 'Academy'], setup: ['Setup', 'Setup'], library: ['Library', 'Library'], settings: ['Settings', 'Settings'],
+  academy: ['Academy', 'Academy'], setup: ['Setup', 'Setup'], library: ['Library', 'Library'], settings: ['Preferences', 'Preferences'],
   search: ['Search', 'Talash'], searchAll: ['Search prompts, templates and lessons…', 'Prompts, templates aur lessons talash karein…'],
   newPrompt: ['New prompt', 'Naya prompt'], copy: ['Copy prompt', 'Prompt copy'], copied: ['Copied', 'Copy ho gaya'], save: ['Save', 'Save'], saved: ['Saved', 'Save ho gaya'],
   role: ['Role', 'Role'], task: ['Task', 'Task'], context: ['Context', 'Context'], examples: ['Examples', 'Examples'], format: ['Output format', 'Output format'],

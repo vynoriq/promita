@@ -10,7 +10,7 @@ import { cost, money } from '../../engine/pricing';
 import { bridge, IMPROVE_SYSTEM, parseImproved, PROVIDER_NAME } from '../../engine/ai';
 import { go } from '../app';
 
-const COL: Record<BlockKey, string> = { role: '#b99bff', task: '#6ea8ff', context: '#3fd6a0', examples: '#e5c454', format: '#f2a65a' };
+const COL: Record<BlockKey, string> = { role: 'var(--chip)', task: 'var(--chip)', context: 'var(--chip)', examples: 'var(--chip)', format: 'var(--chip)' };
 const OPEN: Record<string, string> = { claude: 'https://claude.ai/new', chatgpt: 'https://chatgpt.com/', gemini: 'https://gemini.google.com/app' };
 
 export function ring(score: number, size = 84) {
@@ -34,7 +34,7 @@ export function studioScreen(root: HTMLElement, arg?: string) {
   const side = h('aside', { class: 'side' });
   function drawSide() {
     clear(side);
-    side.append(h('button', { class: 'btn pri wide', onclick: () => { snapshot(doc); saveDoc(doc); const n = emptyDoc(); n.style = settings.style; saveDoc(n); go('studio', n.id); } }, ic('plus', 16), t('newPrompt')),
+    side.append(h('button', { class: 'btn pri wide', 'data-act': 'new', onclick: () => { snapshot(doc); saveDoc(doc); const n = emptyDoc(); n.style = settings.style; saveDoc(n); go('studio', n.id); } }, ic('plus', 16), t('newPrompt')),
       h('h6', {}, t('myPrompts')));
     const list = allDocs().slice(0, 40);
     for (const d of list) side.append(h('button', { class: 'tpl' + (d.id === doc.id ? ' on' : ''), onclick: () => { snapshot(doc); saveDoc(doc); go('studio', d.id); } },
@@ -65,12 +65,12 @@ export function studioScreen(root: HTMLElement, arg?: string) {
   const preview = h('pre', { class: 'prev' });
   const head = h('div', { class: 'hd' }, titleIn, h('div', { class: 'sp' }), h('span', { class: 'lbl' }, t('style')), styleSel);
   const tools = h('div', { class: 'row gap' },
-    h('button', { class: 'btn', onclick: pasteSplit, title: tl({ en: 'Paste a whole prompt and split it into the five blocks', ur: 'Pura prompt paste karein, ye paanch blocks mein bant jayega' }) }, ic('upload', 15), tl({ en: 'Paste & split', ur: 'Paste & split' })),
-    h('button', { class: 'btn', onclick: compare }, ic('split', 15), t('compare')),
-    h('button', { class: 'btn', onclick: showHistory }, ic('history', 15), t('history')),
-    h('button', { class: 'btn', onclick: async () => { const r = await saveFile(doc.title, exportDocs([doc]), '.vprompt'); if (r) toast(t('saved')); } }, ic('download', 15), t('export')),
+    h('button', { class: 'btn', 'data-act': 'split', onclick: pasteSplit, title: tl({ en: 'Paste a whole prompt and split it into the five blocks', ur: 'Pura prompt paste karein, ye paanch blocks mein bant jayega' }) }, ic('upload', 15), tl({ en: 'Paste & split', ur: 'Paste & split' })),
+    h('button', { class: 'btn', 'data-act': 'compare', onclick: compare }, ic('split', 15), t('compare')),
+    h('button', { class: 'btn', 'data-act': 'history', onclick: showHistory }, ic('history', 15), t('history')),
+    h('button', { class: 'btn', 'data-act': 'export', onclick: async () => { const r = await saveFile(doc.title, exportDocs([doc]), '.vprompt'); if (r) toast(t('saved')); } }, ic('download', 15), t('export')),
     h('div', { class: 'sp' }),
-    h('button', { class: 'btn pri', onclick: async () => { if (await copyText(render(doc))) toast(t('copied')); } }, ic('copy', 15), t('copy')));
+    h('button', { class: 'btn pri', 'data-act': 'copy', onclick: async () => { if (await copyText(render(doc))) toast(t('copied')); } }, ic('copy', 15), t('copy')));
   const centre = h('section', { class: 'centre' }, head, blocksEl, varsEl, h('div', { class: 'prevh' }, h('b', {}, t('finalPrompt')), h('span', { id: 'pv-tok', class: 'mut' })), preview, tools);
 
   /* ---------- right: score, tokens, AI ---------- */
@@ -103,7 +103,7 @@ export function studioScreen(root: HTMLElement, arg?: string) {
     // score
     clear(scoreCard).append(h('h3', {}, t('score'), h('span', {}, tl(rep.grade))),
       h('div', { class: 'score' }, ring(rep.score), findingsList({ ...rep, findings: rep.findings.filter((f) => f.level !== 'ok').slice(0, 4).concat(rep.findings.filter((f) => f.level === 'ok').slice(0, Math.max(0, 4 - rep.findings.filter((f) => f.level !== 'ok').length))) }, focus)),
-      h('div', { class: 'row gap' }, h('button', { class: 'btn pri grow', onclick: improve }, ic('wand', 15), t('improveAI')), h('button', { class: 'btn', onclick: () => { doc.blocks = quickFix(doc.blocks); fillAreas(); saveDoc(doc); update(); }, title: tl({ en: 'Add the missing blocks as fill-in lines (offline)', ur: 'Ghayab blocks ko bharne wali lines ke saath daalein (offline)' }) }, t('fixOffline'))));
+      h('div', { class: 'row gap' }, h('button', { class: 'btn pri grow', 'data-act': 'improve', onclick: improve }, ic('wand', 15), t('improveAI')), h('button', { class: 'btn', 'data-act': 'fill', onclick: () => { doc.blocks = quickFix(doc.blocks); fillAreas(); saveDoc(doc); update(); }, title: tl({ en: 'Add the missing blocks as fill-in lines (offline)', ur: 'Ghayab blocks ko bharne wali lines ke saath daalein (offline)' }) }, t('fixOffline'))));
     document.getElementById('st-right')!.textContent = `Score ${rep.score}/100`;
     tokens();
   }
@@ -128,7 +128,7 @@ export function studioScreen(root: HTMLElement, arg?: string) {
     clear(aiCard).append(h('h3', {}, t('testRun'), h('span', {}, PROVIDER_NAME[prov])),
       h('p', { class: 'mut sm' }, tl({ en: 'Run this prompt with your own key and see the real answer and token use.', ur: 'Apni key se ye prompt chalayein, asal jawab aur tokens dekhein.' })),
       h('div', { class: 'row gap wrap' },
-        h('button', { class: 'btn pri', onclick: testRun }, ic('play', 15), t('testRun')),
+        h('button', { class: 'btn pri', 'data-act': 'test', onclick: testRun }, ic('play', 15), t('testRun')),
         ...(['claude', 'chatgpt', 'gemini'] as const).map((k) => h('button', { class: 'btn', title: tl({ en: 'Copies the prompt and opens the site. Paste it there.', ur: 'Prompt copy ho kar site khul jayegi. Wahan paste karein.' }), onclick: async () => { await copyText(render(doc)); toast(t('copied')); openSite(OPEN[k]!); } }, ic('ext', 14), k === 'claude' ? 'Claude' : k === 'chatgpt' ? 'ChatGPT' : 'Gemini'))),
       h('p', { class: 'mut xs' }, t('privacy')));
   }

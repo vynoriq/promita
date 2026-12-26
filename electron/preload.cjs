@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('promita', {
   aiCount: (req) => ipcRenderer.invoke('ai-count', req),
   saveText: (name, text, ext) => ipcRenderer.invoke('save-text', { name, text, ext }),
   openText: () => ipcRenderer.invoke('open-text'),
+  win: (a) => ipcRenderer.send('win', a),
   openSite: (url) => ipcRenderer.invoke('open-site', url),
   setTheme: (dark) => ipcRenderer.invoke('set-theme', dark === true),
   version: () => ipcRenderer.invoke('version'),

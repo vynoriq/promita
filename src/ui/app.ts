@@ -1,4 +1,5 @@
 /* App shell: title bar, left rail, router. Each screen is a function that fills the main area. */
+import { menubar } from './menubar';
 import { h, ic, clear, toast, copyText } from './dom';
 import { t } from './i18n';
 import { settings, saveSettings } from './store';
@@ -31,6 +32,7 @@ export const refresh = () => { const [r, a] = location.hash.slice(1).split('/');
 export function applyTheme() {
   const dark = settings.theme === 'dark' || (settings.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.accent = settings.accent || 'steel';
   document.documentElement.lang = settings.lang === 'ur' ? 'ur-Latn' : 'en';
   window.promita?.setTheme?.(dark);
 }
@@ -51,6 +53,7 @@ export function mount(root: HTMLElement) {
   const bar = h('header', { class: 'tb' + (isDesktop() ? ' desk' : '') },
     h('img', { src: './icon.png', class: 'appic', alt: '' }),
     h('b', { class: 'appname' }, 'Vynoriq ', h('span', {}, 'Promita')),
+    menubar(),
     h('button', { class: 'tbsearch', onclick: () => openSearch(), title: t('search') + ' (Ctrl K)' }, ic('search', 15), h('span', {}, t('searchAll')), h('kbd', {}, 'Ctrl K')),
     h('div', { class: 'sp' }),
     seg([['en', 'English'], ['ur', 'Roman Urdu']], settings.lang, (v) => { settings.lang = v as 'en' | 'ur'; saveSettings(); mount(root); }),

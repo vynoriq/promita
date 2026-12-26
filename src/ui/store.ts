@@ -8,7 +8,7 @@ import type { Family } from '../engine/tokens';
 export type Lang = 'en' | 'ur';
 export type Theme = 'dark' | 'light' | 'system';
 export interface Settings {
-  lang: Lang; theme: Theme; style: Style; family: Family;
+  lang: Lang; theme: Theme; accent?: 'blue' | 'steel' | 'graphite'; style: Style; family: Family;
   provider: Provider; models: Record<Provider, string>;
   prices: Price[]; priceModel: string; maxTokens: number; welcomed: boolean;
 }

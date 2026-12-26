@@ -17,7 +17,7 @@ const SELF = !app.isPackaged && process.env.PROMITA_SHOTS; // dev only: screensh
 
 if (SELF) app.setPath('userData', path.join(SELF, '_profile')); // screenshots never touch the real profile
 
-function themeColours(dark) { return dark ? { color: '#070d17', symbolColor: '#b8c2d3' } : { color: '#f4f6fa', symbolColor: '#3b4152' }; }
+function themeColours(dark) { return dark ? { color: '#18191c', symbolColor: '#c4c6cc' } : { color: '#ececee', symbolColor: '#3a3c42' }; }
 
 function createWindow() {
   win = new BrowserWindow({
@@ -44,15 +44,17 @@ function createWindow() {
 }
 
 function menu() {
+  // Hidden behind the custom title bar; it still owns the keyboard shortcuts. The visible menu bar is drawn in the window (src/ui/menubar.ts) with the same ids.
   const send = (ch) => () => win && win.webContents.send('menu', ch);
+  const it = (label, id, accelerator) => ({ label, accelerator, click: send(id) });
+  const sep = { type: 'separator' };
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { label: 'File', submenu: [
-      { label: 'New prompt', accelerator: 'CmdOrCtrl+N', click: send('new') }, { label: 'Import…', accelerator: 'CmdOrCtrl+O', click: send('import') },
-      { label: 'Export prompt…', accelerator: 'CmdOrCtrl+S', click: send('export') }, { type: 'separator' }, { role: 'quit', label: 'Exit' },
-    ] },
-    { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }, { type: 'separator' }, { label: 'Search…', accelerator: 'CmdOrCtrl+K', click: send('search') }] },
-    { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, ...(app.isPackaged ? [] : [{ role: 'reload' }, { role: 'toggleDevTools' }])] },
-    { label: 'Help', submenu: [{ label: 'Check for updates', click: send('update') }, { label: 'Source code on GitHub', click: () => shell.openExternal('https://github.com/vynoriq/promita') }, { type: 'separator' }, { label: `About ${APP}`, click: send('about') }] },
+    { label: 'File', submenu: [it('New prompt', 'new', 'CmdOrCtrl+N'), it('Open…', 'open', 'CmdOrCtrl+O'), it('Save a copy…', 'export', 'CmdOrCtrl+S'), sep, it('Import prompts…', 'import'), it('Export all prompts…', 'exportAll'), sep, { role: 'quit', label: 'Exit' }] },
+    { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, sep, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }, sep, it('Copy prompt', 'copy', 'CmdOrCtrl+Shift+C'), it('Find…', 'search', 'CmdOrCtrl+K'), sep, it('Preferences…', 'settings', 'CmdOrCtrl+,')] },
+    { label: 'View', submenu: [...['home', 'studio', 'templates', 'checker', 'tokens', 'academy', 'setup', 'library'].map((r, i) => it(r[0].toUpperCase() + r.slice(1), 'go:' + r, 'CmdOrCtrl+' + (i + 1))), sep, it('Toggle theme', 'theme', 'CmdOrCtrl+Shift+L'), sep, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'resetZoom' }, ...(app.isPackaged ? [] : [sep, { role: 'reload' }, { role: 'toggleDevTools' }])] },
+    { label: 'Prompt', submenu: [it('Fill gaps', 'fill', 'CmdOrCtrl+Shift+F'), it('Improve with AI', 'improve', 'CmdOrCtrl+Shift+I'), it('Test run', 'test', 'CmdOrCtrl+Enter'), sep, it('Paste and split', 'split'), it('Compare A/B', 'compare'), it('History', 'history', 'CmdOrCtrl+H'), sep, it('Clean and save tokens', 'clean')] },
+    { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'togglefullscreen' }] },
+    { label: 'Help', submenu: [it('Getting started', 'start', 'F1'), it('Keyboard shortcuts', 'keys'), sep, it('Check for updates', 'update'), it('Source code on GitHub', 'github'), sep, it(`About ${APP}`, 'about')] },
   ]));
 }
 
@@ -77,6 +79,7 @@ app.whenReady().then(async () => {
     return { name: path.basename(p), text: fs.readFileSync(p, 'utf8') };
   });
   ipcMain.handle('open-site', (_e, url) => { if (SITES.test(String(url))) shell.openExternal(url); });
+  ipcMain.on('win', (_e, a) => { if (!win || win.isDestroyed()) return; if (a === 'min') win.minimize(); else if (a === 'full') win.setFullScreen(!win.isFullScreen()); else if (a === 'close') win.close(); else if (a === 'zin') win.webContents.setZoomLevel(win.webContents.getZoomLevel() + 0.5); else if (a === 'zout') win.webContents.setZoomLevel(win.webContents.getZoomLevel() - 0.5); else if (a === 'z0') win.webContents.setZoomLevel(0); else if (a === 'dev' && !app.isPackaged) win.webContents.toggleDevTools(); });
   ipcMain.handle('set-theme', (_e, dark) => { if (win && !win.isDestroyed()) try { win.setTitleBarOverlay(themeColours(!!dark)); } catch { /* not supported */ } });
   ipcMain.handle('version', () => app.getVersion());
   menu(); createWindow();

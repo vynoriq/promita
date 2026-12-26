@@ -38,6 +38,18 @@ export async function shots() {
   settings.lang = 'en'; settings.theme = 'light'; saveSettings(); applyTheme(); mount(root); await wait(300);
   await snap('11-studio-light', 'studio', d.id);
   await snap('12-lesson-light', 'academy', LESSONS.find((l) => l.track === 'claude')?.id);
+  // accent options (dark and light studio) and an open menu
+  for (const acc of ['blue', 'steel', 'graphite'] as const) {
+    for (const th of ['dark', 'light'] as const) {
+      settings.accent = acc; settings.theme = th; saveSettings(); applyTheme(); mount(root); await wait(250);
+      await snap(`accent-${acc}-${th}`, 'studio', d.id);
+    }
+  }
+  settings.accent = 'steel'; settings.theme = 'dark'; saveSettings(); applyTheme(); mount(root); go('studio', d.id); await wait(500);
+  for (const [i, n] of [[0, 'file'], [1, 'edit'], [3, 'prompt'], [5, 'help']] as const) {
+    (document.querySelectorAll('.mb>button')[i] as HTMLElement).click(); await wait(250); await window.promita!.shot('menu-' + n);
+    document.body.click(); await wait(100);
+  }
   settings.theme = 'dark'; saveSettings();
   await window.promita!.shotsDone();
 }
